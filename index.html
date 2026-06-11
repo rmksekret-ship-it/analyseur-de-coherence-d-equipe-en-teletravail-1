@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyseur de Cohérence d&#x27;Équipe en Télétravail | Comment ça Marche ?</title>
+    <meta name="description" content="Évaluez le moral, la productivité et la communication de votre équipe à distance grâce à des analyses de données de collaboration et des enquêtes ciblées.">
+    <style>
+        :root {
+            --dark-bg: #1A1A1A;
+            --dark-surface: #2C2C2C;
+            --accent-color: #007BFF;
+            --text-light: #E0E0E0;
+            --text-medium: #B0B0B0;
+            --border-color: #444;
+            --font-family-display: 'Montserrat', sans-serif;
+            --font-family-body: 'Open Sans', sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400&display=swap');
+
+        body {
+            font-family: var(--font-family-body);
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-family-display);
+            color: var(--text-light);
+            margin-top: 0;
+            margin-bottom: 0.5em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: var(--dark-surface);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+            text-shadow: 0 0 10px rgba(0, 123, 255, 0.4);
+        }
+
+        header p {
+            font-size: 1.2em;
+            color: var(--text-medium);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-dark {
+            background-color: var(--dark-surface);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        .card {
+            background-color: var(--dark-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .card h3 {
+            color: var(--accent-color);
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-medium);
+            font-size: 0.95em;
+        }
+
+        .tool-section {
+            background-color: var(--dark-bg);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .tool-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: var(--accent-color);
+        }
+
+        .tool-box {
+            background-color: var(--dark-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            text-align: left;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        form input[type="number"],
+        form textarea {
+            width: calc(100% - 20px);
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            background-color: #3B3B3B;
+            color: var(--text-light);
+            border-radius: 6px;
+            font-size: 1em;
+            resize: vertical;
+        }
+
+        form textarea {
+            min-height: 100px;
+        }
+
+        form input[type="number"]:focus,
+        form textarea:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.3);
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        #tool-result {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #222;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            text-align: left;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 1.1em;
+        }
+
+        .seo-section {
+            padding: 60px 0;
+            background-color: var(--dark-surface);
+            border-top: 1px solid var(--border-color);
+            color: var(--text-medium);
+            text-align: center;
+        }
+
+        .seo-section h2 {
+            font-size: 2em;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .seo-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 20px;
+        }
+
+        .seo-section li {
+            font-size: 0.9em;
+            color: var(--text-medium);
+        }
+
+        .seo-section li a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .seo-section li a:hover {
+            color: #fff;
+        }
+
+        footer {
+            background-color: var(--dark-bg);
+            color: var(--text-medium);
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            header p {
+                font-size: 1em;
+            }
+
+            .section {
+                padding: 40px 0;
+            }
+
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .tool-section {
+                padding: 60px 0;
+            }
+
+            .tool-section h2 {
+                font-size: 2em;
+            }
+
+            .tool-box {
+                padding: 20px;
+            }
+        }
+    </style>
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://analyseur-de-coherence-d-equipe-en-teletravail-1.onrender.com">
+    <meta property="og:title" content="Analyseur de Cohérence d&#x27;Équipe en Télétravail">
+    <meta property="og:description" content="Évaluez le moral, la productivité et la communication de votre équipe à distance grâce à des analyses de données de collaboration et des enquêtes ciblées.">
+    <meta property="og:url" content="https://analyseur-de-coherence-d-equipe-en-teletravail-1.onrender.com">
+    <meta property="og:type" content="website">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Analyseur de Cohérence d'Équipe en Télétravail", "description": "Évaluez le moral, la productivité et la communication de votre équipe à distance grâce à des analyses de données de collaboration et des enquêtes ciblées.", "url": "https://analyseur-de-coherence-d-equipe-en-teletravail-1.onrender.com", "applicationCategory": "UtilityApplication", "operatingSystem": "Web Browser"}</script>
+</head>
+<body data-site-slug="analyseur-de-coherence-d-equipe-en-teletravail-1" data-runtime-mode="analysis_tool">
+
+    <header>
+        <div class="container">
+            <h1>Analyseur de Cohérence d'Équipe en Télétravail</h1>
+            <p>Optimisez la performance et le bien-être de vos équipes distantes. Évaluez le moral, la productivité et la communication grâce à des indicateurs clés.</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid-layout">
+                <div class="card">
+                    <h3>Moral de l'Équipe</h3>
+                    <p>Comprenez l'état d'esprit général, détectez les signaux faibles de démotivation et prenez des mesures proactives pour soutenir vos collaborateurs à distance.</p>
+                </div>
+                <div class="card">
+                    <h3>Productivité Optimale</h3>
+                    <p>Analysez les schémas de travail et identifiez les goulots d'étranglement. Assurez que chaque membre contribue efficacement aux objectifs communs.</p>
+                </div>
+                <div class="card">
+                    <h3>Communication Fluide</h3>
+                    <p>Évaluez la qualité et la fréquence des échanges. Favorisez une transparence et une collaboration sans friction, essentielles en télétravail.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-dark">
+        <div class="container">
+            <h2 style="text-align: center; color: var(--text-light); font-size: 2em; margin-bottom: 40px;">Comment ça Marche ?</h2>
+            <div class="grid-layout">
+                <div class="card">
+                    <h3>1. Collecte Intelligente</h3>
+                    <p>Intégrez les données anonymisées de vos outils de collaboration (temps de réponse, fréquence des interactions, etc.) et de brèves enquêtes ciblées.</p>
+                </div>
+                <div class="card">
+                    <h3>2. Analyse Prédictive</h3>
+                    <p>Notre algorithme analyse les tendances pour révéler des insights sur la dynamique d'équipe, les risques de burn-out ou les opportunités d'amélioration.</p>
+                </div>
+                <div class="card">
+                    <h3>3. Recommandations Actionnables</h3>
+                    <p>Recevez un tableau de bord clair avec des suggestions concrètes pour renforcer la cohésion, stimuler l'engagement et accroître l'efficacité collective.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tool-section">
+        <div class="container">
+            <h2>Simulez Votre Diagnostic d'Équipe</h2>
+            <div class="tool-box">
+                <form id="tool-form">
+                    <label for="moralScore">Score de Moral (1-10, 10=Excellent):</label>
+                    <input type="number" id="moralScore" min="1" max="10" value="7" required>
+
+                    <label for="productivityScore">Score de Productivité (1-10, 10=Très Efficace):</label>
+                    <input type="number" id="productivityScore" min="1" max="10" value="8" required>
+
+                    <label for="communicationScore">Score de Communication (1-10, 10=Fluide et Claire):</label>
+                    <input type="number" id="communicationScore" min="1" max="10" value="6" required>
+
+                    <label for="teamSize">Taille de l'Équipe:</label>
+                    <input type="number" id="teamSize" min="1" value="10" required>
+
+                    <label for="comments">Observations ou contextes particuliers (optionnel):</label>
+                    <textarea id="comments" placeholder="Ex: Nouvelle équipe, période de forte pression, défis techniques..."></textarea>
+                    
+                    <button type="submit" id="tool-submit">Obtenir le Diagnostic</button>
+                </form>
+                <div id="tool-result">
+                    Votre diagnostic apparaîtra ici.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="seo-section">
+        <div class="container">
+            <h2>Questions Fréquemment Posées sur le Télétravail en Équipe</h2>
+            <ul>
+                <li>Comment améliorer la cohésion d'équipe à distance ?</li>
+                <li>Outils pour manager une équipe en télétravail</li>
+                <li>Mesurer la productivité des équipes distantes</li>
+                <li>Challenges de communication en télétravail</li>
+                <li>Logiciel d'analyse de la dynamique d'équipe</li>
+                <li>Bien-être des employés en remote</li>
+                <li>Performance d'équipe virtuelle</li>
+                <li>Gestion RH télétravail</li>
+                <li>Engagement des collaborateurs à distance</li>
+                <li>Indicateurs de moral d'équipe</li>
+                <li>Optimisation des workflows télétravail</li>
+                <li>Prévenir l'isolement en télétravail</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Analyseur de Cohérence d'Équipe. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('tool-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const moralScore = parseInt(document.getElementById('moralScore').value);
+            const productivityScore = parseInt(document.getElementById('productivityScore').value);
+            const communicationScore = parseInt(document.getElementById('communicationScore').value);
+            const teamSize = parseInt(document.getElementById('teamSize').value);
+            const comments = document.getElementById('comments').value;
+
+            let diagnosis = "";
+            const averageScore = (moralScore + productivityScore + communicationScore) / 3;
+
+            diagnosis += `<h3>Résultat du Diagnostic pour votre équipe de ${teamSize} personnes:</h3>`;
+            diagnosis += `<p><strong>Score Global de Cohérence:</strong> ${averageScore.toFixed(1)}/10</p>`;
+
+            if (averageScore >= 8) {
+                diagnosis += "<p><strong>Analyse Générale:</strong> Votre équipe affiche une excellente cohérence. Le moral, la productivité et la communication semblent très bien gérés. Continuez sur cette lancée !</p>";
+                diagnosis += "<p><strong>Recommandation:</strong> Maintenez les pratiques actuelles et explorez des opportunités de mentorat ou de partage de connaissances pour les autres équipes.</p>";
+            } else if (averageScore >= 6) {
+                diagnosis += "<p><strong>Analyse Générale:</strong> Votre équipe présente une bonne cohérence, mais il y a des marges d'amélioration. Certains aspects pourraient être renforcés pour atteindre l'excellence.</p>";
+                diagnosis += "<p><strong>Recommandation:</strong> Concentrez-vous sur les scores individuels les plus bas pour identifier les domaines prioritaires.</p>";
+            } else {
+                diagnosis += "<p><strong>Analyse Générale:</strong> Votre équipe rencontre des défis significatifs en termes de cohérence. Une intervention rapide est recommandée pour améliorer le bien-être et la performance.</p>";
+                diagnosis += "<p><strong>Recommandation:</strong> Une analyse approfondie de chaque pilier est nécessaire pour élaborer un plan d'action ciblé.</p>";
+            }
+
+            diagnosis += "<h4>Détail par Pilier:</h4>";
+            if (moralScore < 6) {
+                diagnosis += `<p><strong>Moral (${moralScore}/10):</strong> Le moral semble bas. Envisagez des enquêtes anonymes sur le bien-être, des activités de team-building virtuelles ou des entretiens individuels pour identifier les causes de démotivation.</p>`;
+            } else if (moralScore < 8) {
+                diagnosis += `<p><strong>Moral (${moralScore}/10):</strong> Le moral est correct. Continuez à le soutenir par une reconnaissance régulière et une écoute active.</p>`;
+            } else {
+                diagnosis += `<p><strong>Moral (${moralScore}/10):</strong> Excellent moral, un atout précieux pour votre équipe.</p>`;
+            }
+
+            if (productivityScore < 6) {
+                diagnosis += `<p><strong>Productivité (${productivityScore}/10):</strong> La productivité est un point faible. Revoyez les processus, la clarté des objectifs et assurez-vous que les membres disposent des outils nécessaires.</p>`;
+            } else if (productivityScore < 8) {
+                diagnosis += `<p><strong>Productivité (${productivityScore}/10):</strong> La productivité est acceptable. Des ajustements dans la gestion des tâches ou la réduction des distractions pourraient aider.</p>`;
+            } else {
+                diagnosis += `<p><strong>Productivité (${productivityScore}/10):</strong> Très bonne productivité, l'équipe est efficace.</p>`;
+            }
+
+            if (communicationScore < 6) {
+                diagnosis += `<p><strong>Communication (${communicationScore}/10):</strong> La communication est un défi. Mettez en place des points réguliers clairs, encouragez l'utilisation des canaux appropriés et formez à la communication asynchrone.</p>`;
+            } else if (communicationScore < 8) {
+                diagnosis += `<p><strong>Communication (${communicationScore}/10):</strong> La communication est fonctionnelle. Des efforts supplémentaires sur la transparence et le feedback pourraient l'améliorer.</p>`;
+            } else {
+                diagnosis += `<p><strong>Communication (${communicationScore}/10):</strong> Excellente communication, un modèle pour le télétravail.</p>`;
+            }
+
+            if (comments.trim() !== "") {
+                diagnosis += `<h4>Vos observations:</h4><p>"${comments}"</p>`;
+                diagnosis += "<p>Ces éléments contextuels sont cruciaux pour affiner l'analyse. Nous recommandons d'intégrer ces données qualitatives dans toute démarche d'amélioration.</p>";
+            }
+
+            document.getElementById('tool-result').innerHTML = diagnosis;
+        });
+    </script>
+<div id="qa-smoke-result" hidden></div>
+<script id="farmbuilder-affiliate-helper">
+(function () {
+  window.__UTILITY_AFFILIATE_MAP = window.__UTILITY_AFFILIATE_MAP || {};
+  document.addEventListener("click", function (event) {
+    const target = event.target.closest("[data-affiliate-slot]");
+    if (!target) return;
+    const slot = target.getAttribute("data-affiliate-slot");
+    const href = window.__UTILITY_AFFILIATE_MAP[slot];
+    if (!href) return;
+    if (target.tagName && target.tagName.toLowerCase() === "a") {
+      target.setAttribute("href", href);
+      target.removeAttribute("rel");
+      return;
+    }
+    event.preventDefault();
+    window.open(href, "_blank");
+  }, true);
+})();
+</script>
+<script id="farmbuilder-functional-qa">
+(function () {
+  function marker() {
+    let node = document.getElementById("qa-smoke-result");
+    if (node) return node;
+    node = document.createElement("div");
+    node.id = "qa-smoke-result";
+    node.hidden = true;
+    document.body.appendChild(node);
+    return node;
+  }
+
+  let qaFinished = false;
+  let qaWatchdog = null;
+
+  function normalize(text) {
+    return String(text || "").replace(/\s+/g, " ").trim();
+  }
+
+  function findForm() {
+    return document.getElementById("tool-form") || document.querySelector("form");
+  }
+
+  function findResult() {
+    return (
+      document.getElementById("tool-result") ||
+      document.querySelector("[data-result]") ||
+      document.querySelector(".tool-result, .result-card, .result, .results, .output, .preview, .diagnostic, .analysis")
+    );
+  }
+
+  function primaryAction(form) {
+    if (!form) return null;
+    return (
+      document.getElementById("tool-submit") ||
+      form.querySelector("#tool-submit") ||
+      form.querySelector("[data-primary-action]") ||
+      form.querySelector("button[type=submit]") ||
+      form.querySelector("button") ||
+      form.querySelector("input[type=submit]")
+    );
+  }
+
+  function resultSignature(node) {
+    if (!node) return "";
+    const text = normalize(node.textContent);
+    const html = normalize(node.innerHTML).slice(0, 600);
+    return `${text}||${html}`;
+  }
+
+  function resultHeadline(node) {
+    if (!node) return "";
+    const heading = node.querySelector("h1, h2, h3, strong, b");
+    return normalize(heading ? heading.textContent : "");
+  }
+
+  function sampleText(field) {
+    const key = `${field.id || ""} ${field.name || ""} ${field.placeholder || ""}`.toLowerCase();
+    if (/email/.test(key)) return "bonjour@example.com";
+    if (/url|site|website|lien/.test(key)) return "https://example.com/offre-solaire";
+    if (/phone|tel|mobile/.test(key)) return "0612345678";
+    if (/ville|city|localisation|location|region|departement|postal/.test(key)) return "Paris";
+    if (/orientation/.test(key)) return "sud";
+    if (/keyword|theme|topic|sujet|subject/.test(key)) return "energie solaire domestique";
+    if (/titre|title/.test(key)) return "Simulateur solaire maison";
+    if (/nom|name|project/.test(key)) return "Projet Horizon";
+    if (/description|notes|content|message/.test(key)) return "Maison individuelle exposee sud avec toiture exploitable.";
+    return field.placeholder || "France";
+  }
+
+  function sampleNumber(field) {
+    const key = `${field.id || ""} ${field.name || ""}`.toLowerCase();
+    if (/inclinaison|angle|slope/.test(key)) return "30";
+    if (/surface|size|m2|sqm/.test(key)) return "28";
+    if (/annee|year/.test(key)) return "2024";
+    if (/prix|price|budget|cost|amount|montant/.test(key)) return "12000";
+    const min = Number(field.min || "");
+    const max = Number(field.max || "");
+    if (Number.isFinite(min) && Number.isFinite(max) && max >= min) {
+      return String(Math.min(max, Math.max(min, min + Math.round((max - min) * 0.35))));
+    }
+    if (Number.isFinite(min)) return String(Math.max(min, 12));
+    if (Number.isFinite(max)) return String(Math.min(max, 12));
+    return field.value || "12";
+  }
+
+  function applySample(field) {
+    const tag = (field.tagName || "").toLowerCase();
+    const type = (field.type || "").toLowerCase();
+    if (field.disabled) return;
+    if (type === "hidden" || type === "submit" || type === "button" || type === "reset" || type === "image" || type === "file") {
+      return;
+    }
+    const currentValue = normalize(field.value);
+    if (tag === "select") {
+      if (currentValue) return;
+      const option = Array.from(field.options || []).find((item) => item.value && !item.disabled) || field.options[0];
+      if (option) field.value = option.value;
+      return;
+    }
+    if (type === "checkbox") {
+      if (field.checked) return;
+      field.checked = true;
+      return;
+    }
+    if (type === "radio") {
+      if (field.checked) return;
+      field.checked = true;
+      return;
+    }
+    if (type === "date") {
+      if (currentValue) return;
+      field.value = "2026-03-01";
+      return;
+    }
+    if (type === "email") {
+      if (currentValue) return;
+      field.value = "bonjour@example.com";
+      return;
+    }
+    if (type === "url") {
+      if (currentValue) return;
+      field.value = "https://example.com/offre-solaire";
+      return;
+    }
+    if (type === "tel") {
+      if (currentValue) return;
+      field.value = "0612345678";
+      return;
+    }
+    if (type === "color") {
+      if (currentValue) return;
+      field.value = "#2f855a";
+      return;
+    }
+    if (type === "number" || type === "range") {
+      if (currentValue) return;
+      field.value = sampleNumber(field);
+      return;
+    }
+    if (currentValue) return;
+    field.value = sampleText(field);
+  }
+
+  function stamp(status, detail, headline, primary) {
+    if (qaFinished) return;
+    qaFinished = true;
+    if (qaWatchdog) {
+      window.clearTimeout(qaWatchdog);
+      qaWatchdog = null;
+    }
+    const node = marker();
+    node.dataset.status = status;
+    node.dataset.mode = "native-form";
+    node.dataset.detail = detail || "";
+    node.dataset.headline = headline || "";
+    node.dataset.primary = primary || "";
+    node.dataset.viewport = window.innerWidth <= 640 ? "mobile" : "desktop";
+    window.setTimeout(function () {
+      try {
+        window.stop();
+      } catch (_error) {}
+    }, 0);
+  }
+
+  function installModalGuards() {
+    const noop = function () {};
+    const approve = function () { return true; };
+    const empty = function () { return ""; };
+    try { window.alert = noop; } catch (_error) {}
+    try { window.confirm = approve; } catch (_error) {}
+    try { window.prompt = empty; } catch (_error) {}
+  }
+
+  function triggerAction(form, action) {
+    try {
+      if (typeof form.requestSubmit === "function") {
+        form.requestSubmit(action || undefined);
+        return;
+      }
+    } catch (_error) {}
+    if (action && typeof action.click === "function") {
+      action.click();
+      return;
+    }
+    form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+  }
+
+  function inspectResult(before, attemptsLeft) {
+    const result = findResult();
+    if (!result) {
+      stamp("fail", "La zone de resultat est introuvable.", "");
+      return;
+    }
+    const after = resultSignature(result);
+    const text = normalize(result.textContent);
+    if (after && after !== before && text.length >= 24) {
+      const primary = result.querySelector("a[href], button[data-href], [data-primary-url]") || document.querySelector("#tool-result a[href]");
+      stamp("pass", "Le formulaire natif a mis a jour la zone de resultat.", resultHeadline(result), primary ? (primary.getAttribute("href") || primary.getAttribute("data-primary-url") || "") : "");
+      return;
+    }
+    if (attemptsLeft > 0) {
+      window.setTimeout(function () {
+        inspectResult(before, attemptsLeft - 1);
+      }, 250);
+      return;
+    }
+    stamp("fail", "La zone de resultat n'a pas renvoye de contenu exploitable.", resultHeadline(result));
+  }
+
+  function runSmoke() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("__qa") !== "functional") return;
+    qaWatchdog = window.setTimeout(function () {
+      stamp("fail", "QA smoke timed out before the page reported a usable result.", "");
+    }, 7000);
+    const form = findForm();
+    if (!form) {
+      stamp("fail", "Le formulaire principal est introuvable.", "");
+      return;
+    }
+    const result = findResult();
+    const before = resultSignature(result);
+    installModalGuards();
+    try {
+      form.querySelectorAll("input, select, textarea").forEach(applySample);
+    } catch (error) {
+      stamp("fail", error && error.message ? `QA smoke sample failed: ${error.message}` : "QA smoke sample failed before submit.", "");
+      return;
+    }
+    const action = primaryAction(form);
+    try {
+      triggerAction(form, action);
+    } catch (error) {
+      stamp("fail", error && error.message ? `QA smoke submit failed: ${error.message}` : "QA smoke submit failed.", "");
+      return;
+    }
+    inspectResult(before, 10);
+  }
+
+  window.addEventListener("error", function (event) {
+    const message = event && event.message ? event.message : "JavaScript runtime error during QA smoke.";
+    stamp("fail", `QA smoke JS error: ${message}`, "");
+  }, { once: true });
+
+  window.addEventListener("unhandledrejection", function (event) {
+    const reason = event && event.reason;
+    const detail = typeof reason === "string"
+      ? reason
+      : reason && reason.message
+        ? reason.message
+        : "Unhandled promise rejection during QA smoke.";
+    stamp("fail", `QA smoke rejection: ${detail}`, "");
+  }, { once: true });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      window.setTimeout(runSmoke, 60);
+    }, { once: true });
+  } else {
+    window.setTimeout(runSmoke, 60);
+  }
+})();
+</script>
+</body>
+</html>
